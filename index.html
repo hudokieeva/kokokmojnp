@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IsoTown — a tiny isometric city builder</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="menu" class="overlay show">
+    <div class="menu-card">
+      <h1>IsoTown</h1>
+      <p>A tiny isometric sandbox city builder (HTML + JS, no libraries).</p>
+      <button id="startBtn">Start New City</button>
+      <button id="continueBtn">Continue (if saved)</button>
+      <details>
+        <summary>How to play</summary>
+        <ul>
+          <li>Left-click to place. Right-click (or <b>Esc</b>) to cancel.</li>
+          <li>Tools: Road (R), House (H), Trees (T), Bulldoze (B).</li>
+          <li>Pan with WASD/Arrows. Zoom with mouse wheel or +/- keys.</li>
+          <li>Save/Load via top-right. Uses localStorage.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">IsoTown</div>
+    <div class="toolbar">
+      <button class="tool" data-tool="road" title="Road (R)">🛣️ Road</button>
+      <button class="tool" data-tool="house" title="House (H)">🏠 House</button>
+      <button class="tool" data-tool="tree" title="Tree (T)">🌳 Tree</button>
+      <button class="tool danger" data-tool="bulldoze" title="Bulldoze (B)">🗑️ Bulldoze</button>
+    </div>
+    <div class="actions">
+      <button id="saveBtn" title="Save to your browser">💾 Save</button>
+      <button id="loadBtn" title="Load from your browser">📂 Load</button>
+      <button id="clearBtn" title="Clear save">🧹 Clear</button>
+    </div>
+  </header>
+
+  <div id="hud">
+    <span id="hudTool">Tool: —</span>
+    <span id="hudPos">Tile: —</span>
+    <span id="hudTip">Tip: Hold Shift for continuous placing.</span>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <footer class="footer">
+    <span>IsoTown • MIT License • Runs on GitHub Pages</span>
+    <span>Have fun ✨</span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

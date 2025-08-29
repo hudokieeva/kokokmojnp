@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#0f1220; --fg:#e9ecf1; --muted:#aeb6c2; --accent:#7bd389;
+  --danger:#ff6b6b; --panel:#171a2c; --panel2:#1e2238; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+html,body{margin:0;height:100%;background:linear-gradient(180deg,#0b0e19,#0f1220 40%,#0f1220);color:var(--fg);font:15px/1.4 system-ui,Segoe UI,Roboto,Ubuntu,Arial}
+.topbar{
+  position:fixed;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:16px;
+  padding:8px 12px;background:rgba(15,18,32,.7);backdrop-filter:blur(6px);border-bottom:1px solid #21263d;z-index:10;
+}
+.brand{font-weight:800;letter-spacing:.5px}
+.toolbar,.actions{display:flex;gap:8px}
+.tool, #saveBtn,#loadBtn,#clearBtn{
+  appearance:none;border:1px solid #2a2f4c;background:var(--panel2);color:var(--fg);
+  padding:8px 12px;border-radius:14px;cursor:pointer;transition:.15s transform, .15s background;
+  box-shadow:var(--shadow)
+}
+.tool:hover, #saveBtn:hover,#loadBtn:hover,#clearBtn:hover{background:#2a2f4c}
+.tool.active{outline:2px solid var(--accent)}
+.tool.danger{border-color:#55333a;background:#332129}
+.tool.danger:hover{background:#3b2630}
+.footer{
+  position:fixed;left:0;right:0;bottom:0;height:28px;display:flex;align-items:center;justify-content:space-between;
+  color:var(--muted);padding:0 10px;background:rgba(15,18,32,.6);backdrop-filter:blur(6px);border-top:1px solid #21263d
+}
+#hud{
+  position:fixed;left:10px;top:64px;display:flex;gap:16px;color:var(--muted);z-index:5;
+  background:rgba(23,26,44,.6);padding:6px 10px;border-radius:12px;border:1px solid #272c47
+}
+#game{position:absolute;inset:0;top:56px;bottom:28px;display:block;width:100%;height:calc(100% - 84px);}
+.overlay{
+  position:fixed;inset:0;background:linear-gradient(180deg,rgba(8,11,22,.8),rgba(8,11,22,.95));
+  display:none;align-items:center;justify-content:center;z-index:20
+}
+.overlay.show{display:flex}
+.menu-card{
+  background:var(--panel);border:1px solid #2a2f4c;border-radius:18px;padding:22px;max-width:560px;width:90%;
+  box-shadow:var(--shadow)
+}
+.menu-card h1{margin:0 0 8px 0}
+.menu-card button{margin-right:8px}
+summary{cursor:pointer;color:var(--accent)}
